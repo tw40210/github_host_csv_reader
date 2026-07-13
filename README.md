@@ -31,31 +31,63 @@ npm run preview
 
 ## Deploy to GitHub Pages
 
-1. Create a new repository on GitHub named `github_host_csv_reader` (or update the `base` path in `vite.config.ts` to match your repo name).
+Build locally and push the `dist/` folder to a `gh-pages` branch.
 
-2. Push this project to the repository:
+### 1. Build locally
 
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: CSV editor"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/github_host_csv_reader.git
-   git push -u origin main
-   ```
+```bash
+npm run build
+```
 
-3. Enable GitHub Pages in your repository settings:
-   - Go to **Settings → Pages**
-   - Under **Build and deployment**, set **Source** to **GitHub Actions**
+This creates the `dist/` folder.
 
-4. The included workflow (`.github/workflows/deploy.yml`) will automatically build and deploy on every push to `main`.
+### 2. Deploy `dist` to a `gh-pages` branch
 
-5. After the workflow completes, your site will be available at:
+**Using the `gh-pages` package (recommended):**
 
-   ```
-   https://YOUR_USERNAME.github.io/github_host_csv_reader/
-   ```
+```bash
+npm install -D gh-pages
+```
 
+Add to `package.json`:
+
+```json
+"scripts": {
+  "deploy": "npm run build && gh-pages -d dist"
+}
+```
+
+Then run:
+
+```bash
+npm run deploy
+```
+
+This pushes only the contents of `dist/` to a `gh-pages` branch.
+
+**Or manually:**
+
+```bash
+npm run build
+cd dist
+git init
+git add .
+git commit -m "Deploy"
+git branch -M gh-pages
+git remote add origin https://github.com/tw40210/github_host_csv_reader.git
+git push -f origin gh-pages
+```
+
+### 3. Configure GitHub Pages
+
+1. Go to your repo → **Settings** → **Pages**
+2. Set **Source** to **Deploy from a branch**
+3. Set **Branch** to `gh-pages` / `/ (root)`
+4. Click **Save**
+
+Your site will be live at:
+
+**https://tw40210.github.io/github_host_csv_reader/**
 ### Custom repository name
 
 If your repo has a different name, update the `base` option in `vite.config.ts`:
